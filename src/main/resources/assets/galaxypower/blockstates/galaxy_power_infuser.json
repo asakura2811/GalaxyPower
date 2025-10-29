@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "galaxypower:block/galaxy_power_infuser"
+    }
+  }
+}

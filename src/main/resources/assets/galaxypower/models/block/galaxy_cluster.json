@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "galaxypower:block/galaxy_cluster"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "item.galaxypower.galaxy_shard": "Galaxy Shard",
+  "itemGroup.galaxypower.galaxy_power_tab": "Galaxy Power",
+  "block.galaxypower.galaxy_block": "Block of Galaxy",
+  "block.galaxypower.galaxy_power_infuser": "Galaxy Power Infuser",
+  "block.galaxypower.budding_galaxy": "Budding Galaxy",
+  "block.galaxypower.galaxy_cluster": "Galaxy Cluster",
+  "block.galaxypower.small_galaxy_bud": "Small Galaxy Bud",
+  "block.galaxypower.medium_galaxy_bud": "Medium Galaxy Bud",
+  "block.galaxypower.large_galaxy_bud": "Large Galaxy Bud"
+}
