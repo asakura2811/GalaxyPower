@@ -1,5 +1,14 @@
 {
   "item.galaxypower.galaxy_shard": "Galaxy Shard",
+  "item.galaxypower.galaxy_pickaxe": "Galaxy Pickaxe",
+  "item.galaxypower.galaxy_axe": "Galaxy Axe",
+  "item.galaxypower.galaxy_hoe": "Galaxy Hoe",
+  "item.galaxypower.galaxy_shovel": "Galaxy Shovel",
+  "item.galaxypower.galaxy_sword": "Galaxy Sword",
+  "item.galaxypower.galaxy_helmet": "Galaxy Helmet",
+  "item.galaxypower.galaxy_chestplate": "Galaxy Chestplate",
+  "item.galaxypower.galaxy_leggings": "Galaxy Leggings",
+  "item.galaxypower.galaxy_boots": "Galaxy Boots",
   "itemGroup.galaxypower.galaxy_power_tab": "Galaxy Power",
   "block.galaxypower.galaxy_block": "Block of Galaxy",
   "block.galaxypower.galaxy_power_infuser": "Galaxy Power Infuser",
@@ -7,5 +16,7 @@
   "block.galaxypower.galaxy_cluster": "Galaxy Cluster",
   "block.galaxypower.small_galaxy_bud": "Small Galaxy Bud",
   "block.galaxypower.medium_galaxy_bud": "Medium Galaxy Bud",
-  "block.galaxypower.large_galaxy_bud": "Large Galaxy Bud"
+  "block.galaxypower.large_galaxy_bud": "Large Galaxy Bud",
+  "recipe.galaxypower.galaxy_power_infuse": "Galaxy Power Infuse",
+  "entity.productivebees.galaxy_bee": "Galaxy Bee"
 }

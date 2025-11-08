@@ -1,5 +1,14 @@
 {
   "item.galaxypower.galaxy_shard": "銀河の欠片",
+  "item.galaxypower.galaxy_pickaxe": "銀河のツルハシ",
+  "item.galaxypower.galaxy_axe": "銀河の斧",
+  "item.galaxypower.galaxy_shovel": "銀河のシャベル",
+  "item.galaxypower.galaxy_hoe": "銀河のクワ",
+  "item.galaxypower.galaxy_sword": "銀河の剣",
+  "item.galaxypower.galaxy_helmet": "銀河のヘルメット",
+  "item.galaxypower.galaxy_chestplate": "銀河のチェストプレート",
+  "item.galaxypower.galaxy_leggings": "銀河のレギンス",
+  "item.galaxypower.galaxy_boots": "銀河のブーツ",
   "itemGroup.galaxypower.galaxy_power_tab": "銀河パワー",
   "block.galaxypower.galaxy_block": "銀河ブロック",
   "block.galaxypower.galaxy_power_infuser": "銀河パワー注入器",
@@ -7,5 +16,7 @@
   "block.galaxypower.galaxy_cluster": "銀河の塊",
   "block.galaxypower.small_galaxy_bud": "小さな銀河の芽",
   "block.galaxypower.medium_galaxy_bud": "中くらいの銀河の芽",
-  "block.galaxypower.large_galaxy_bud": "大きな銀河の芽"
+  "block.galaxypower.large_galaxy_bud": "大きな銀河の芽",
+  "recipe.galaxypower.galaxy_power_infuse": "銀河パワー注入",
+  "entity.productivebees.galaxy_bee": "Galaxy Bee"
 }

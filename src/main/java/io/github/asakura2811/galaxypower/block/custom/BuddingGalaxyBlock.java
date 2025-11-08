@@ -21,12 +21,17 @@ public class BuddingGalaxyBlock extends AmethystBlock {
         super(pProperties);
     }
 
+    @Override
     public void randomTick(BlockState pState, ServerLevel pLevel, BlockPos pPos, RandomSource pRandom) {
-        if (pRandom.nextInt(5) == 0) {
+        boolean isNight = !pLevel.isDay();
+        int baseChance = GROWTH_CHANCE;
+        int growthChance = isNight ? baseChance / 5 : baseChance;
+        if (pRandom.nextInt(growthChance) == 0) {
             Direction direction = DIRECTIONS[pRandom.nextInt(DIRECTIONS.length)];
             BlockPos blockpos = pPos.relative(direction);
             BlockState blockstate = pLevel.getBlockState(blockpos);
             Block block = null;
+
             if (canClusterGrowAtState(blockstate)) {
                 block = ModBlocks.SMALL_GALAXY_BUD.get();
             } else if (blockstate.is(ModBlocks.SMALL_GALAXY_BUD.get()) && blockstate.getValue(AmethystClusterBlock.FACING) == direction) {
@@ -38,12 +43,14 @@ public class BuddingGalaxyBlock extends AmethystBlock {
             }
 
             if (block != null) {
-                BlockState blockstate1 = block.defaultBlockState().setValue(AmethystClusterBlock.FACING, direction).setValue(AmethystClusterBlock.WATERLOGGED, Boolean.valueOf(blockstate.getFluidState().getType() == Fluids.WATER));
-                pLevel.setBlockAndUpdate(blockpos, blockstate1);
+                BlockState newState = block.defaultBlockState()
+                        .setValue(AmethystClusterBlock.FACING, direction)
+                        .setValue(AmethystClusterBlock.WATERLOGGED, blockstate.getFluidState().getType() == Fluids.WATER);
+                pLevel.setBlockAndUpdate(blockpos, newState);
             }
-
         }
     }
+
 
     public static boolean canClusterGrowAtState(BlockState pState) {
         return pState.isAir() || pState.is(Blocks.WATER) && pState.getFluidState().getAmount() == 8;

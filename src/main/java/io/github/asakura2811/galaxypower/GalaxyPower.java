@@ -4,13 +4,10 @@ import com.mojang.logging.LogUtils;
 import io.github.asakura2811.galaxypower.block.ModBlocks;
 import io.github.asakura2811.galaxypower.block.entity.ModBlockEntities;
 import io.github.asakura2811.galaxypower.block.entity.renderer.GalaxyPowerInfuserBlockEntityRenderer;
+import io.github.asakura2811.galaxypower.item.ModItemGroups;
 import io.github.asakura2811.galaxypower.item.ModItems;
 import io.github.asakura2811.galaxypower.recipe.ModRecipes;
 import io.github.asakura2811.galaxypower.screen.ModMenuTypes;
-import net.minecraft.client.gui.screens.MenuScreens;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
@@ -23,8 +20,6 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.RegistryObject;
 import org.slf4j.Logger;
 
 import static net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer;
@@ -46,8 +41,7 @@ public class GalaxyPower {
         ModBlockEntities.register(modEventBus);
         ModMenuTypes.register(modEventBus);
         ModRecipes.register(modEventBus);
-
-        CREATIVE_MODE_TABS.register(modEventBus);
+        ModItemGroups.register(modEventBus);
 
         modEventBus.addListener(this::addCreative);
     }
@@ -88,23 +82,4 @@ public class GalaxyPower {
             });
         }
     }
-
-    public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, GalaxyPower.MOD_ID);
-
-    public static final RegistryObject<CreativeModeTab> GALAXY_POWER_TAB = CREATIVE_MODE_TABS.register("galaxy_power_tab", () -> CreativeModeTab.builder()
-            .icon(() -> ModItems.GALAXY_SHARD.get().getDefaultInstance())
-            .withSearchBar()
-            .title(Component.translatable("itemGroup.galaxypower.galaxy_power_tab"))
-            .displayItems((pParameters, pOutput) -> {
-                pOutput.accept(ModBlocks.GALAXY_POWER_INFUSER.get());
-
-                pOutput.accept(ModBlocks.GALAXY_BLOCK.get());
-                pOutput.accept(ModBlocks.BUDDING_GALAXY.get());
-                pOutput.accept(ModBlocks.GALAXY_CLUSTER.get());
-                pOutput.accept(ModBlocks.LARGE_GALAXY_BUD.get());
-                pOutput.accept(ModBlocks.MEDIUM_GALAXY_BUD.get());
-                pOutput.accept(ModBlocks.SMALL_GALAXY_BUD.get());
-
-                pOutput.accept(ModBlocks.GALAXY_POWER_INFUSER.get());
-            }).build());
 }

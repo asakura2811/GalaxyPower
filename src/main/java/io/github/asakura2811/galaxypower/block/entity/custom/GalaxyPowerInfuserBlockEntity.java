@@ -1,7 +1,7 @@
 package io.github.asakura2811.galaxypower.block.entity.custom;
 
 import io.github.asakura2811.galaxypower.block.entity.ModBlockEntities;
-import io.github.asakura2811.galaxypower.recipe.GalaxyPowerInfuseRecipe;
+import io.github.asakura2811.galaxypower.recipe.custom.GalaxyPowerInfuseRecipe;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -131,17 +131,13 @@ public class GalaxyPowerInfuserBlockEntity extends BlockEntity {
 
     public void tick(Level pLevel, BlockPos pPos, BlockState pState) {
         if(hasRecipe() && pLevel.canSeeSky(pPos) && pLevel.isNight()) {
-            if (!pLevel.isClientSide()) {
-                ((ServerLevel) level).sendParticles(ParticleTypes.END_ROD, pPos.getX() + 0.5, pPos.getY() + 1.5, pPos.getZ() + 0.5, 1, 0.3, 0.3, 0.3, 0.0);
-            }
+            ((ServerLevel) level).sendParticles(ParticleTypes.END_ROD, pPos.getX() + 0.5, pPos.getY() + 1.5, pPos.getZ() + 0.5, 1, 0.2, 0.2, 0.2, 0.0);
             increaseCraftingProgress();
             setChanged(pLevel, pPos, pState);
 
             if(hasProgressFinished()) {
-                if (!pLevel.isClientSide()) {
-                    for (int i = 0; i < 10; i++) {
-                    ((ServerLevel) level).sendParticles(ParticleTypes.END_ROD, pPos.getX() + 0.5, pPos.getY() + 1.5, pPos.getZ() + 0.5, 10, 0.3, 0.3, 0.3, 0.1);
-                    }
+                for (int i = 0; i < 10; i++) {
+                    ((ServerLevel) level).sendParticles(ParticleTypes.END_ROD, pPos.getX() + 0.5, pPos.getY() + 1.5, pPos.getZ() + 0.5, 10, 0.3, 0.3, 0.3, 0.2);
                 }
                 craftItem();
                 resetProgress();

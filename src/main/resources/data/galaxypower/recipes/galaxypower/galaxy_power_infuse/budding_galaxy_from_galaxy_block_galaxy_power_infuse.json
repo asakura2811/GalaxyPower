@@ -1,0 +1,12 @@
+{
+  "type": "galaxypower:galaxy_power_infuse",
+  "ingredients": [
+      {
+        "item": "galaxypower:galaxy_block"
+      }
+    ],
+  "output": {
+    "count": 1,
+    "item": "galaxypower:budding_galaxy"
+  }
+}

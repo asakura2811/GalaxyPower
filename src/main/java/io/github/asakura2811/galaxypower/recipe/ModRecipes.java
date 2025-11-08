@@ -1,6 +1,7 @@
 package io.github.asakura2811.galaxypower.recipe;
 
 import io.github.asakura2811.galaxypower.GalaxyPower;
+import io.github.asakura2811.galaxypower.recipe.custom.GalaxyPowerInfuseRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;

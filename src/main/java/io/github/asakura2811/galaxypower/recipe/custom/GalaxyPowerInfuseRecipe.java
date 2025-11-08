@@ -1,4 +1,4 @@
-package io.github.asakura2811.galaxypower.recipe;
+package io.github.asakura2811.galaxypower.recipe.custom;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
@@ -14,12 +14,12 @@ import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
-public class GalaxyPowerInfuseCraftingRecipe implements Recipe<SimpleContainer> {
+public class GalaxyPowerInfuseRecipe implements Recipe<SimpleContainer> {
     private final NonNullList<Ingredient> inputItems;
     private final ItemStack output;
     private final ResourceLocation id;
 
-    public GalaxyPowerInfuseCraftingRecipe(NonNullList<Ingredient> inputItems, ItemStack output, ResourceLocation id) {
+    public GalaxyPowerInfuseRecipe(NonNullList<Ingredient> inputItems, ItemStack output, ResourceLocation id) {
         this.inputItems = inputItems;
         this.output = output;
         this.id = id;
@@ -32,6 +32,11 @@ public class GalaxyPowerInfuseCraftingRecipe implements Recipe<SimpleContainer> 
         }
 
         return inputItems.get(0).test(pContainer.getItem(0));
+    }
+
+    @Override
+    public NonNullList<Ingredient> getIngredients() {
+        return inputItems;
     }
 
     @Override
@@ -64,17 +69,17 @@ public class GalaxyPowerInfuseCraftingRecipe implements Recipe<SimpleContainer> 
         return Type.INSTANCE;
     }
 
-    public static class Type implements RecipeType<GalaxyPowerInfuseCraftingRecipe> {
+    public static class Type implements RecipeType<GalaxyPowerInfuseRecipe> {
         public static final Type INSTANCE = new Type();
-        public static final String ID = "galaxy_power_infuse_crafting";
+        public static final String ID = "galaxy_power_infuse";
     }
 
-    public static class Serializer implements RecipeSerializer<GalaxyPowerInfuseCraftingRecipe> {
+    public static class Serializer implements RecipeSerializer<GalaxyPowerInfuseRecipe> {
         public static final Serializer INSTANCE = new Serializer();
-        public static final ResourceLocation ID = new ResourceLocation(GalaxyPower.MOD_ID, "galaxy_power_infuse_crafting");
+        public static final ResourceLocation ID = new ResourceLocation(GalaxyPower.MOD_ID, "galaxy_power_infuse");
 
         @Override
-        public GalaxyPowerInfuseCraftingRecipe fromJson(ResourceLocation pRecipeId, JsonObject pSerializedRecipe) {
+        public GalaxyPowerInfuseRecipe fromJson(ResourceLocation pRecipeId, JsonObject pSerializedRecipe) {
             ItemStack output = ShapedRecipe.itemStackFromJson(GsonHelper.getAsJsonObject(pSerializedRecipe, "output"));
 
             JsonArray ingredients = GsonHelper.getAsJsonArray(pSerializedRecipe, "ingredients");
@@ -84,11 +89,11 @@ public class GalaxyPowerInfuseCraftingRecipe implements Recipe<SimpleContainer> 
                 inputs.set(i, Ingredient.fromJson(ingredients.get(i)));
             }
 
-            return new GalaxyPowerInfuseCraftingRecipe(inputs, output, pRecipeId);
+            return new GalaxyPowerInfuseRecipe(inputs, output, pRecipeId);
         }
 
         @Override
-        public @Nullable GalaxyPowerInfuseCraftingRecipe fromNetwork(ResourceLocation pRecipeId, FriendlyByteBuf pBuffer) {
+        public @Nullable GalaxyPowerInfuseRecipe fromNetwork(ResourceLocation pRecipeId, FriendlyByteBuf pBuffer) {
             NonNullList<Ingredient> inputs = NonNullList.withSize(pBuffer.readInt(), Ingredient.EMPTY);
 
             for(int i = 0; i < inputs.size(); i++) {
@@ -96,11 +101,11 @@ public class GalaxyPowerInfuseCraftingRecipe implements Recipe<SimpleContainer> 
             }
 
             ItemStack output = pBuffer.readItem();
-            return new GalaxyPowerInfuseCraftingRecipe(inputs, output, pRecipeId);
+            return new GalaxyPowerInfuseRecipe(inputs, output, pRecipeId);
         }
 
         @Override
-        public void toNetwork(FriendlyByteBuf pBuffer, GalaxyPowerInfuseCraftingRecipe pRecipe) {
+        public void toNetwork(FriendlyByteBuf pBuffer, GalaxyPowerInfuseRecipe pRecipe) {
             pBuffer.writeInt(pRecipe.inputItems.size());
 
             for (Ingredient ingredient : pRecipe.getIngredients()) {
