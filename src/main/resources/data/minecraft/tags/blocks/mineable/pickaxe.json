@@ -1,7 +1,9 @@
 {
   "values": [
     "galaxypower:budding_galaxy",
+    "galaxypower:budding_star",
     "galaxypower:galaxy_block",
+    "galaxypower:star_block",
     "galaxypower:galaxy_power_infuser"
   ]
 }

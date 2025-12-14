@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "galaxypower:block/star_power_storage_unit"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "galaxypower:star_block",
+    "galaxypower:budding_star",
+    "galaxypower:star_cluster"
+  ]
+}

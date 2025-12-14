@@ -3,11 +3,12 @@ package io.github.asakura2811.galaxypower;
 import com.mojang.logging.LogUtils;
 import io.github.asakura2811.galaxypower.block.ModBlocks;
 import io.github.asakura2811.galaxypower.block.entity.ModBlockEntities;
-import io.github.asakura2811.galaxypower.block.entity.renderer.GalaxyPowerInfuserBlockEntityRenderer;
+import io.github.asakura2811.galaxypower.block.entity.renderer.StarPowerInfuserBlockEntityRenderer;
 import io.github.asakura2811.galaxypower.item.ModItemGroups;
 import io.github.asakura2811.galaxypower.item.ModItems;
 import io.github.asakura2811.galaxypower.recipe.ModRecipes;
 import io.github.asakura2811.galaxypower.screen.ModMenuTypes;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
@@ -55,6 +56,23 @@ public class GalaxyPower {
             event.accept(ModItems.GALAXY_SHARD);
         }
 
+        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            event.accept(ModItems.STAR_PICKAXE);
+            event.accept(ModItems.STAR_AXE);
+            event.accept(ModItems.STAR_SHOVEL);
+            event.accept(ModItems.STAR_HOE);
+
+            event.accept(ModItems.GALAXY_PICKAXE);
+            event.accept(ModItems.GALAXY_AXE);
+            event.accept(ModItems.GALAXY_SHOVEL);
+            event.accept(ModItems.GALAXY_HOE);
+        }
+
+        if (event.getTabKey() == CreativeModeTabs.COMBAT) {
+            event.accept(ModItems.STAR_SWORD);
+            event.accept(ModItems.GALAXY_SWORD);
+        }
+
         if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
             event.accept(ModBlocks.GALAXY_BLOCK);
         }
@@ -69,16 +87,20 @@ public class GalaxyPower {
     public static class ClientModEvents {
         @SubscribeEvent
         public static void registerBER(EntityRenderersEvent.RegisterRenderers event) {
-            event.registerBlockEntityRenderer(ModBlockEntities.GALAXY_POWER_INFUSER_BLOCK_ENTITY.get(), GalaxyPowerInfuserBlockEntityRenderer::new);
+            event.registerBlockEntityRenderer(ModBlockEntities.STAR_POWER_INFUSER_BLOCK_ENTITY.get(), StarPowerInfuserBlockEntityRenderer::new);
         }
 
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event) {
             event.enqueueWork(() -> {
-                setRenderLayer(ModBlocks.GALAXY_CLUSTER.get(), net.minecraft.client.renderer.RenderType.cutout());
-                setRenderLayer(ModBlocks.LARGE_GALAXY_BUD.get(), net.minecraft.client.renderer.RenderType.cutout());
-                setRenderLayer(ModBlocks.MEDIUM_GALAXY_BUD.get(), net.minecraft.client.renderer.RenderType.cutout());
-                setRenderLayer(ModBlocks.SMALL_GALAXY_BUD.get(), net.minecraft.client.renderer.RenderType.cutout());
+                setRenderLayer(ModBlocks.GALAXY_CLUSTER.get(), RenderType.cutout());
+                setRenderLayer(ModBlocks.LARGE_GALAXY_BUD.get(), RenderType.cutout());
+                setRenderLayer(ModBlocks.MEDIUM_GALAXY_BUD.get(), RenderType.cutout());
+                setRenderLayer(ModBlocks.SMALL_GALAXY_BUD.get(), RenderType.cutout());
+                setRenderLayer(ModBlocks.STAR_CLUSTER.get(), RenderType.cutout());
+                setRenderLayer(ModBlocks.LARGE_STAR_BUD.get(), RenderType.cutout());
+                setRenderLayer(ModBlocks.MEDIUM_STAR_BUD.get(), RenderType.cutout());
+                setRenderLayer(ModBlocks.SMALL_STAR_BUD.get(), RenderType.cutout());
             });
         }
     }

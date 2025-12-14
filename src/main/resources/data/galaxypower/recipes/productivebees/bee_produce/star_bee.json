@@ -1,0 +1,29 @@
+{
+  "type": "productivebees:advanced_beehive",
+  "ingredient": "galaxypower:star_bee",
+  "results": [
+    {
+      "item": {
+        "type": "forge:nbt",
+        "item": "productivebees:configurable_honeycomb",
+        "nbt": {
+          "EntityTag": {
+            "type": "galaxypower:star_bee"
+          }
+        }
+      }
+    },
+    {
+      "item": {
+        "tag": "forge:pollen"
+      },
+      "chance": 5
+    }
+  ],
+  "conditions": [
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "galaxypower:star_bee"
+    }
+  ]
+}

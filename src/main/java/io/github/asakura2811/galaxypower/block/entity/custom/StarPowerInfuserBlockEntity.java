@@ -1,7 +1,7 @@
 package io.github.asakura2811.galaxypower.block.entity.custom;
 
 import io.github.asakura2811.galaxypower.block.entity.ModBlockEntities;
-import io.github.asakura2811.galaxypower.recipe.custom.GalaxyPowerInfuseRecipe;
+import io.github.asakura2811.galaxypower.recipe.custom.StarPowerInfuseRecipe;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -28,7 +28,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
 
-public class GalaxyPowerInfuserBlockEntity extends BlockEntity {
+public class StarPowerInfuserBlockEntity extends BlockEntity {
     public final ItemStackHandler itemHandler = new ItemStackHandler(2) {
         @Override
         protected int getStackLimit(int slot, @NotNull ItemStack stack) {
@@ -53,14 +53,14 @@ public class GalaxyPowerInfuserBlockEntity extends BlockEntity {
     private int progress = 0;
     private int maxProgress = 100;
 
-    public GalaxyPowerInfuserBlockEntity(BlockPos pPos, BlockState pBlockState) {
-        super(ModBlockEntities.GALAXY_POWER_INFUSER_BLOCK_ENTITY.get(), pPos, pBlockState);
+    public StarPowerInfuserBlockEntity(BlockPos pPos, BlockState pBlockState) {
+        super(ModBlockEntities.STAR_POWER_INFUSER_BLOCK_ENTITY.get(), pPos, pBlockState);
         this.data = new ContainerData() {
             @Override
             public int get(int pIndex) {
                 return switch (pIndex) {
-                    case 0 -> GalaxyPowerInfuserBlockEntity.this.progress;
-                    case 1 -> GalaxyPowerInfuserBlockEntity.this.maxProgress;
+                    case 0 -> StarPowerInfuserBlockEntity.this.progress;
+                    case 1 -> StarPowerInfuserBlockEntity.this.maxProgress;
                     default -> 0;
                 };
             }
@@ -68,8 +68,8 @@ public class GalaxyPowerInfuserBlockEntity extends BlockEntity {
             @Override
             public void set(int pIndex, int pValue) {
                 switch (pIndex) {
-                    case 0 -> GalaxyPowerInfuserBlockEntity.this.progress = pValue;
-                    case 1 -> GalaxyPowerInfuserBlockEntity.this.maxProgress = pValue;
+                    case 0 -> StarPowerInfuserBlockEntity.this.progress = pValue;
+                    case 1 -> StarPowerInfuserBlockEntity.this.maxProgress = pValue;
                 }
             }
 
@@ -78,10 +78,6 @@ public class GalaxyPowerInfuserBlockEntity extends BlockEntity {
                 return 2;
             }
         };
-    }
-
-    public void clearContents() {
-        itemHandler.setStackInSlot(0, ItemStack.EMPTY);
     }
 
     @Override
@@ -116,7 +112,7 @@ public class GalaxyPowerInfuserBlockEntity extends BlockEntity {
     @Override
     protected void saveAdditional(CompoundTag pTag) {
         pTag.put("inventory", itemHandler.serializeNBT());
-        pTag.putInt("galaxy_power_infuser.progress", progress);
+        pTag.putInt("star_power_infuser.progress", progress);
 
         super.saveAdditional(pTag);
     }
@@ -125,20 +121,18 @@ public class GalaxyPowerInfuserBlockEntity extends BlockEntity {
     public void load(CompoundTag pTag) {
         super.load(pTag);
         itemHandler.deserializeNBT(pTag.getCompound("inventory"));
-        progress = pTag.getInt("galaxy_power_infuser.progress");
+        progress = pTag.getInt("star_power_infuser.progress");
     }
 
 
     public void tick(Level pLevel, BlockPos pPos, BlockState pState) {
         if(hasRecipe() && pLevel.canSeeSky(pPos) && pLevel.isNight()) {
-            ((ServerLevel) level).sendParticles(ParticleTypes.END_ROD, pPos.getX() + 0.5, pPos.getY() + 1.5, pPos.getZ() + 0.5, 1, 0.2, 0.2, 0.2, 0.0);
+            progressParticle((ServerLevel) pLevel, pPos);
             increaseCraftingProgress();
             setChanged(pLevel, pPos, pState);
 
             if(hasProgressFinished()) {
-                for (int i = 0; i < 10; i++) {
-                    ((ServerLevel) level).sendParticles(ParticleTypes.END_ROD, pPos.getX() + 0.5, pPos.getY() + 1.5, pPos.getZ() + 0.5, 10, 0.3, 0.3, 0.3, 0.2);
-                }
+                completionParticle((ServerLevel) pLevel, pPos);
                 craftItem();
                 resetProgress();
             }
@@ -147,39 +141,46 @@ public class GalaxyPowerInfuserBlockEntity extends BlockEntity {
         }
     }
 
+    private void completionParticle(ServerLevel pLevel, BlockPos pPos) {
+        for (int i = 0; i < 10; i++) {
+            pLevel.sendParticles(ParticleTypes.END_ROD, pPos.getX() + 0.5, pPos.getY() + 1.5, pPos.getZ() + 0.5, 10, 0.3, 0.3, 0.3, 0.2);
+        }
+    }
+
+    private void progressParticle(ServerLevel pLevel, BlockPos pPos) {
+        pLevel.sendParticles(ParticleTypes.END_ROD, pPos.getX() + 0.5, pPos.getY() + 1.5, pPos.getZ() + 0.5, 1, 0.2, 0.2, 0.2, 0.0);
+    }
+
     private void resetProgress() {
         progress = 0;
     }
 
     private void craftItem() {
-        Optional<GalaxyPowerInfuseRecipe> recipe = getCurrentRecipe();
+        Optional<StarPowerInfuseRecipe> recipe = getCurrentRecipe();
         ItemStack result = recipe.get().getResultItem(null);
         this.itemHandler.extractItem(INPUT_SLOT, 1, false);
 
-        this.itemHandler.setStackInSlot(OUTPUT_SLOT, new ItemStack(result.getItem(),
-                this.itemHandler.getStackInSlot(OUTPUT_SLOT).getCount() + result.getCount()));
+        this.itemHandler.setStackInSlot(OUTPUT_SLOT, new ItemStack(result.getItem(), this.itemHandler.getStackInSlot(OUTPUT_SLOT).getCount() + result.getCount()));
     }
 
     private boolean hasRecipe() {
-        Optional<GalaxyPowerInfuseRecipe> recipe = getCurrentRecipe();
+        Optional<StarPowerInfuseRecipe> recipe = getCurrentRecipe();
 
         if (recipe.isEmpty()) {
             return false;
         }
         ItemStack result = recipe.get().getResultItem(getLevel().registryAccess());
 
-
         return recipe.isPresent() && canInsertAmountIntoOutputSlot(result.getCount()) && canInsertItemIntoOutputSlot(result.getItem());
     }
 
-    private Optional<GalaxyPowerInfuseRecipe> getCurrentRecipe() {
+    private Optional<StarPowerInfuseRecipe> getCurrentRecipe() {
         SimpleContainer inventory = new SimpleContainer(itemHandler.getSlots());
         for (int i = 0; i < itemHandler.getSlots(); i++) {
             inventory.setItem(i, itemHandler.getStackInSlot(i));
         }
 
-        return level.getRecipeManager()
-                .getRecipeFor(GalaxyPowerInfuseRecipe.Type.INSTANCE, inventory, level);
+        return level.getRecipeManager().getRecipeFor(StarPowerInfuseRecipe.Type.INSTANCE, inventory, level);
     }
 
     private boolean canInsertItemIntoOutputSlot(Item item) {

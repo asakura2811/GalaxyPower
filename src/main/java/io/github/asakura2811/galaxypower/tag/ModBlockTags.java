@@ -9,6 +9,7 @@ import net.minecraft.world.level.block.Block;
 
 public class ModBlockTags {
     public static class Blocks {
+        public static final TagKey<Block> NEEDS_STAR_TOOL = TagKey.create(Registries.BLOCK, new ResourceLocation(GalaxyPower.MOD_ID, "needs_star_tool"));
         public static final TagKey<Block> NEEDS_GALAXY_TOOL = TagKey.create(Registries.BLOCK, new ResourceLocation(GalaxyPower.MOD_ID, "needs_galaxy_tool"));
 
         private static TagKey<Block> tag(String name) {

@@ -1,5 +1,5 @@
 {
-  "type": "galaxypower:galaxy_power_infuse",
+  "type": "galaxypower:star_power_infuse",
   "ingredients": [
       {
         "item": "minecraft:amethyst_shard"
@@ -7,6 +7,6 @@
     ],
   "output": {
     "count": 1,
-    "item": "galaxypower:galaxy_shard"
+    "item": "galaxypower:star_shard"
   }
 }

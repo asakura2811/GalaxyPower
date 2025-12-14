@@ -10,7 +10,8 @@ import net.minecraft.world.item.crafting.Ingredient;
 import java.util.function.Supplier;
 
 public enum ModArmorMaterials implements ArmorMaterial {
-    GALAXY("galaxy", 37, new int[] { 5, 9, 8, 4 }, 15, SoundEvents.ARMOR_EQUIP_NETHERITE, 3.0f, 0.1f, () -> Ingredient.of(ModItems.GALAXY_SHARD.get()));
+    GALAXY("galaxy", 37, new int[] { 5, 9, 8, 4 }, 15, SoundEvents.ARMOR_EQUIP_NETHERITE, 3.0f, 0.1f, () -> Ingredient.of(ModItems.GALAXY_SHARD.get())),
+    STAR("star", 25, new int[] { 4, 7, 6, 3 }, 10, SoundEvents.ARMOR_EQUIP_DIAMOND, 2.0f, 0.0f, () -> Ingredient.of(ModItems.STAR_SHARD.get()));
 
     private final String name;
     private final int durabilityMultiplier;

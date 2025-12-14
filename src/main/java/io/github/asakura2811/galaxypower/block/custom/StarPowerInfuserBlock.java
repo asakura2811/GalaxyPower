@@ -1,7 +1,7 @@
 package io.github.asakura2811.galaxypower.block.custom;
 
 import io.github.asakura2811.galaxypower.block.entity.ModBlockEntities;
-import io.github.asakura2811.galaxypower.block.entity.custom.GalaxyPowerInfuserBlockEntity;
+import io.github.asakura2811.galaxypower.block.entity.custom.StarPowerInfuserBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -24,8 +24,8 @@ import static net.minecraft.sounds.SoundEvents.ITEM_PICKUP;
 import static net.minecraft.sounds.SoundSource.BLOCKS;
 import static net.minecraft.world.Containers.dropItemStack;
 
-public class GalaxyPowerInfuserBlock extends BaseEntityBlock {
-    public GalaxyPowerInfuserBlock(Properties pProperties) {
+public class StarPowerInfuserBlock extends BaseEntityBlock {
+    public StarPowerInfuserBlock(Properties pProperties) {
         super(pProperties);
     }
 
@@ -41,14 +41,14 @@ public class GalaxyPowerInfuserBlock extends BaseEntityBlock {
 
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos pPos, BlockState pState) {
-        return new GalaxyPowerInfuserBlockEntity(pPos, pState);
+        return new StarPowerInfuserBlockEntity(pPos, pState);
     }
 
     @Override
     public void onRemove(BlockState pState, Level pLevel, BlockPos pPos, BlockState pNewState, boolean pMovedByPiston) {
         if(pState.getBlock() != pNewState.getBlock()) {
-            if(pLevel.getBlockEntity(pPos) instanceof GalaxyPowerInfuserBlockEntity galaxyPowerInfuserBlockEntity) {
-                galaxyPowerInfuserBlockEntity.drops();
+            if(pLevel.getBlockEntity(pPos) instanceof StarPowerInfuserBlockEntity blockEntity) {
+                blockEntity.drops();
                 pLevel.updateNeighbourForOutputSignal(pPos, this);
             }
         }
@@ -62,7 +62,7 @@ public class GalaxyPowerInfuserBlock extends BaseEntityBlock {
         }
 
         BlockEntity entity = pLevel.getBlockEntity(pPos);
-        if (!(entity instanceof GalaxyPowerInfuserBlockEntity blockEntity)) {
+        if (!(entity instanceof StarPowerInfuserBlockEntity blockEntity)) {
             return InteractionResult.sidedSuccess(false);
         }
 
@@ -116,6 +116,6 @@ public class GalaxyPowerInfuserBlock extends BaseEntityBlock {
             return null;
         }
 
-        return createTickerHelper(pBlockEntityType, ModBlockEntities.GALAXY_POWER_INFUSER_BLOCK_ENTITY.get(), (pLevel1, pPos, pState1, pBlockEntity) -> pBlockEntity.tick(pLevel1, pPos, pState1));
+        return createTickerHelper(pBlockEntityType, ModBlockEntities.STAR_POWER_INFUSER_BLOCK_ENTITY.get(), (pLevel1, pPos, pState1, pBlockEntity) -> pBlockEntity.tick(pLevel1, pPos, pState1));
     }
 }

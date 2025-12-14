@@ -17,7 +17,19 @@ public class ModItemGroups {
             .withSearchBar()
             .title(Component.translatable("itemGroup.galaxypower.galaxy_power_tab"))
             .displayItems((pParameters, pOutput) -> {
+                pOutput.accept(ModItems.STAR_SHARD.get());
                 pOutput.accept(ModItems.GALAXY_SHARD.get());
+
+                pOutput.accept(ModItems.STAR_HELMET.get());
+                pOutput.accept(ModItems.STAR_CHESTPLATE.get());
+                pOutput.accept(ModItems.STAR_LEGGINGS.get());
+                pOutput.accept(ModItems.STAR_BOOTS.get());
+
+                pOutput.accept(ModItems.STAR_SWORD.get());
+                pOutput.accept(ModItems.STAR_PICKAXE.get());
+                pOutput.accept(ModItems.STAR_AXE.get());
+                pOutput.accept(ModItems.STAR_SHOVEL.get());
+                pOutput.accept(ModItems.STAR_HOE.get());
 
                 pOutput.accept(ModItems.GALAXY_HELMET.get());
                 pOutput.accept(ModItems.GALAXY_CHESTPLATE.get());
@@ -30,6 +42,13 @@ public class ModItemGroups {
                 pOutput.accept(ModItems.GALAXY_SHOVEL.get());
                 pOutput.accept(ModItems.GALAXY_HOE.get());
 
+                pOutput.accept(ModBlocks.STAR_BLOCK.get());
+                pOutput.accept(ModBlocks.BUDDING_STAR.get());
+                pOutput.accept(ModBlocks.STAR_CLUSTER.get());
+                pOutput.accept(ModBlocks.LARGE_STAR_BUD.get());
+                pOutput.accept(ModBlocks.MEDIUM_STAR_BUD.get());
+                pOutput.accept(ModBlocks.SMALL_STAR_BUD.get());
+
                 pOutput.accept(ModBlocks.GALAXY_BLOCK.get());
                 pOutput.accept(ModBlocks.BUDDING_GALAXY.get());
                 pOutput.accept(ModBlocks.GALAXY_CLUSTER.get());
@@ -37,7 +56,7 @@ public class ModItemGroups {
                 pOutput.accept(ModBlocks.MEDIUM_GALAXY_BUD.get());
                 pOutput.accept(ModBlocks.SMALL_GALAXY_BUD.get());
 
-                pOutput.accept(ModBlocks.GALAXY_POWER_INFUSER.get());
+                pOutput.accept(ModBlocks.STAR_POWER_INFUSER.get());
             }).build());
 
     public static void register(IEventBus eventBus) {

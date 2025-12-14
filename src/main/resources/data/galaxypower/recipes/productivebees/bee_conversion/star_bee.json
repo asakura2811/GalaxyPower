@@ -1,0 +1,7 @@
+{
+  "type": "productivebees:bee_conversion",
+  "source": "productivebees:amethyst",
+  "result": "galaxypower:star_bee",
+  "item": {
+    "item": "galaxypower:star_block"  }
+}

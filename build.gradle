@@ -85,6 +85,8 @@ minecraft {
         client {
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
             property 'forge.enabledGameTestNamespaces', mod_id
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
         }
 
         server {
@@ -140,6 +142,7 @@ dependencies {
     implementation fg.deobf("curse.maven:projecte-226410:4901949")
     implementation fg.deobf("curse.maven:productivebees-377897:5566102")
     implementation fg.deobf("curse.maven:torcherino-236794:4722725")
+    implementation fg.deobf("curse.maven:jade-324717:6855440")
 
     compileOnly(fg.deobf("mezz.jei:jei-${minecraft_version}-forge:${jei_version}"))
     // at runtime, use the full JEI jar for Forge

@@ -2,7 +2,7 @@ package io.github.asakura2811.galaxypower.block.entity.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import io.github.asakura2811.galaxypower.block.entity.custom.GalaxyPowerInfuserBlockEntity;
+import io.github.asakura2811.galaxypower.block.entity.custom.StarPowerInfuserBlockEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -16,14 +16,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
 
-
-public class GalaxyPowerInfuserBlockEntityRenderer implements BlockEntityRenderer<GalaxyPowerInfuserBlockEntity> {
-    public GalaxyPowerInfuserBlockEntityRenderer(BlockEntityRendererProvider.Context context) {
+public class StarPowerInfuserBlockEntityRenderer implements BlockEntityRenderer<StarPowerInfuserBlockEntity> {
+    public StarPowerInfuserBlockEntityRenderer(BlockEntityRendererProvider.Context context) {
 
     }
 
     @Override
-    public void render(GalaxyPowerInfuserBlockEntity pBlockEntity, float pPartialTick, PoseStack pPoseStack, MultiBufferSource pBuffer, int pPackedLight, int pPackedOverlay) {
+    public void render(StarPowerInfuserBlockEntity pBlockEntity, float pPartialTick, PoseStack pPoseStack, MultiBufferSource pBuffer, int pPackedLight, int pPackedOverlay) {
         ItemRenderer itemRenderer = Minecraft.getInstance().getItemRenderer();
         ItemStack itemStack = pBlockEntity.getRenderStack();
 

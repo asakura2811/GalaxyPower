@@ -2,8 +2,8 @@
 	"format_version": "1.9.0",
 	"credit": "Made with Blockbench",
 	"textures": {
-		"0": "galaxypower:block/galaxy_power_infuser",
-		"particle": "galaxypower:block/galaxy_power_infuser"
+		"0": "galaxypower:block/star_power_infuser",
+		"particle": "galaxypower:block/star_power_infuser"
 	},
 	"elements": [
 		{
